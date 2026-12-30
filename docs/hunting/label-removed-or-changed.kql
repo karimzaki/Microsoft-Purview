@@ -1,0 +1,15 @@
+// label-removed-or-changed | XDR | CloudAppEvents
+// Purpose: Finds label removal and downgrade by user.
+// Note: LabelEventType: 2 = downgraded, 3 = removed. Some sources leave it empty, so removal is also matched by operation name.
+// Note: Label values are GUIDs. Map them with Get-Label.
+// Status: parser-checked, not run on live telemetry.
+CloudAppEvents
+| where Timestamp > ago(14d)
+| where ActionType in ("SensitivityLabelRemoved","SensitivityLabelUpdated","FileSensitivityLabelRemoved","FileSensitivityLabelChanged")
+| extend Data = parse_json(tostring(RawEventData.SensitivityLabelEventData))
+| extend LabelEventType = toint(coalesce(tostring(Data.LabelEventType), tostring(RawEventData.LabelEventType)))
+| extend OldLabel = tostring(coalesce(tostring(Data.OldSensitivityLabelId), tostring(RawEventData.OldSensitivityLabelId))), Reason = tostring(coalesce(tostring(Data.JustificationText), tostring(RawEventData.JustificationText)))
+| extend Change = case(ActionType has "Removed" or LabelEventType == 3, "Removed", LabelEventType == 2, "Downgraded", "Other")
+| where Change != "Other"
+| summarize Changes=count(), Files=dcount(ObjectName), SampleFiles=make_set(ObjectName,20), Reasons=make_set(Reason,10), OldLabels=make_set(OldLabel,10), LastSeen=max(Timestamp) by AccountObjectId, AccountDisplayName, Change
+| order by Files desc
