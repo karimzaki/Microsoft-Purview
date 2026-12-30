@@ -2,6 +2,13 @@
 
 Microsoft Purview can mark a file as confidential and can stop it from being shared. Both features have limits. For example, a label can disappear when somebody saves the file in another format. This repository explains how to use labels and data loss rules together, so that one covers the weakness of the other.
 
+## Portfolio and publishing
+
+- [Project and concept showcase](portfolio/README.md) — curated project briefs, WordPress article outlines and LinkedIn descriptions.
+- [Master portfolio catalog](https://github.com/karimzaki/Security-Architecture/blob/main/portfolio/catalog.md) — cross-repository project index and publication workflow.
+
+Technical resources remain the source of truth. Portfolio entries are drafts for review, not claims of public release or production validation.
+
 ## Where to start
 
 1. Agree the [four labels](sensitivity-labels/README.md).
