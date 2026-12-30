@@ -1,8 +1,8 @@
 # Microsoft Purview: protect the content, not only the label
 
-> A label is a promise. DLP is what happens when someone breaks it.
+> Know which files are sensitive, and stop them from leaving the company.
 
-Many data protection projects stop after publishing labels. Then a user saves a confidential workbook as CSV, the label is gone, and every label-based rule goes quiet. This repository designs for that moment.
+Microsoft Purview can mark a file as confidential and can stop it from being shared. Both features have limits. For example, a label can disappear when somebody saves the file in another format. This repository explains how to use labels and data loss rules together, so that one covers the weakness of the other.
 
 ## Start here
 

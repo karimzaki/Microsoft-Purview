@@ -1,6 +1,19 @@
 # Four labels people can remember
 
-> If a user needs a training course to choose a label, the design failed.
+> Four clear labels, and what each one does to a file.
+
+## In plain words
+
+A sensitivity label is a tag on a file, such as *Confidential*. The tag can also protect the file, for example by encrypting it. If there are too many labels, people choose one at random. This guide uses four labels, explains what each one does, and shows how to introduce them.
+
+<details>
+<summary><b>Words used on this page</b></summary>
+
+| Word | Meaning |
+|---|---|
+| DLP | Data loss prevention: rules that stop sensitive data from leaving |
+
+</details>
 
 | Label | Plain meaning | Protection | Sharing |
 |---|---|---|---|

@@ -1,6 +1,21 @@
 # DLP pilot to production
 
-> A DLP policy that blocks on day one protects nothing by day ten, because someone turned it off.
+> How to introduce data loss rules without stopping the business.
+
+## In plain words
+
+DLP means data loss prevention. It checks files and messages for sensitive content, such as payment card numbers, and can stop them from leaving the company. If you block on the first day, you also stop valid work, and the business asks you to switch it off. This guide starts with a silent test, then warns users, and blocks only at the end.
+
+<details>
+<summary><b>Words used on this page</b></summary>
+
+| Word | Meaning |
+|---|---|
+| DLP | Data loss prevention: rules that stop sensitive data from leaving |
+
+</details>
+
+<img src="../visuals/04-or-and.png" alt="The difference between OR and AND in a DLP rule" width="560">
 
 ## Scope a pilot you can finish
 

@@ -1,6 +1,19 @@
 # Endpoint DLP
 
-> Cloud rules stop at the browser. Data does not.
+> Control what happens to sensitive files on the computer itself.
+
+## In plain words
+
+Normal DLP protects mail and cloud files. Endpoint DLP protects the computer itself: copying to a USB drive, printing, or uploading to a private website. This guide gives a starting table of what to allow, warn or block, and a simple test.
+
+<details>
+<summary><b>Words used on this page</b></summary>
+
+| Word | Meaning |
+|---|---|
+| DLP | Data loss prevention: rules that stop sensitive data from leaving |
+
+</details>
 
 ## Prerequisites
 

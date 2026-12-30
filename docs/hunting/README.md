@@ -1,6 +1,10 @@
 # Data movement hunting
 
-> Look for the copy, not only the original.
+> Three queries that show how sensitive files move.
+
+## In plain words
+
+Three queries that show how sensitive files move: when a label is removed, when an unprotected copy appears, and what is copied to USB drives.
 
 | Query | Question |
 |---|---|
