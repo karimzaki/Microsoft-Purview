@@ -17,11 +17,11 @@ DLP means data loss prevention. It checks files and messages for sensitive conte
 
 | Item | Pilot choice |
 |---|---|
-| Devices | Up to ten enrolled Windows 11 devices |
+| Devices | A small group of enrolled Windows 11 devices |
 | Data | Two sensitive types that matter to the business |
 | Locations | Exchange, SharePoint, OneDrive, Teams, then devices |
 | Out of scope | Servers, macOS and personal devices, stated in writing |
-| Duration | Three months, with one review each month |
+| Duration | A fixed end date, with a review each month |
 
 ## Rules to start with
 
@@ -34,12 +34,12 @@ DLP means data loss prevention. It checks files and messages for sensitive conte
 
 ## The logic mistake that floods the queue
 
-A rule used **OR** between *file is larger than X* and *content is sensitive*. It matched every large file. The business saw noise and lost trust.
+Suppose a rule uses **OR** between *file is larger than X* and *content is sensitive*. It matches every large file. People see alerts that make no sense and stop trusting the system.
 
 | Written as | Meaning |
 |---|---|
 | Size OR sensitive | All large files, plus all sensitive files |
-| Size **AND** sensitive | Large sensitive files, which was the intent |
+| Size **AND** sensitive | Large sensitive files, which is the intent |
 
 Read each rule aloud before saving it. Then test one file that must match and one that must not.
 
