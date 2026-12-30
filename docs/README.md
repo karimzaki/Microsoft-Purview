@@ -1,3 +1,10 @@
-# Rollout plans and operational procedures
+# Design and hunting
 
-Store reusable, sanitized resources here. Include purpose, prerequisites, permissions, validation and rollback where relevant. Check official guidance: https://learn.microsoft.com/purview/.
+Where labels stop working, and how to see it.
+
+| Document | Use it for |
+|---|---|
+| [Label-loss gap](label-loss-gap.md) | Plain copies and conversions |
+| [Hunting queries](hunting/README.md) | Label and data movement |
+
+[Repository home](../README.md)

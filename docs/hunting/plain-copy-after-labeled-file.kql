@@ -1,0 +1,22 @@
+// plain-copy-after-labeled-file | XDR | DeviceFileEvents
+// Purpose: Finds plain-format files created by Office or print processes that share a name with a recently labeled file.
+// Note: Name matching is a lead, not proof. Open the file or use Activity explorer to confirm.
+// Note: Needs devices that report SensitivityLabel in DeviceFileEvents.
+// How long after the labeled file a copy still counts.
+let Window = 1h;
+// Files with a label, stored by name without the extension.
+let Labeled = DeviceFileEvents
+    | where Timestamp > ago(7d) and isnotempty(SensitivityLabel)
+    | extend BaseName = tolower(replace_regex(FileName, @"\.[^.]+$", ""))
+    | project DeviceId, BaseName, LabeledTime=Timestamp, LabeledFile=FileName, SensitivityLabel;
+DeviceFileEvents
+| where Timestamp > ago(7d) and ActionType in ("FileCreated","FileRenamed") and isempty(SensitivityLabel)
+// Same file name, other extension: Report.xlsx and Report.csv.
+| extend Extension = tolower(extract(@"\.([^.]+)$", 1, FileName)), BaseName = tolower(replace_regex(FileName, @"\.[^.]+$", ""))
+| where Extension in ("csv","txt","rtf","pdf","prn","xml","htm","html")
+// Office programs and the Windows print process, which creates the PDF.
+| where InitiatingProcessFileName in~ ("excel.exe","winword.exe","powerpnt.exe","splwow64.exe","printfilterpipelinesvc.exe")
+| join kind=inner Labeled on DeviceId, BaseName
+| where Timestamp between (LabeledTime .. (LabeledTime + Window))
+| summarize arg_max(LabeledTime, LabeledFile, SensitivityLabel) by Timestamp, DeviceName, InitiatingProcessAccountUpn, FileName, FolderPath, Extension, InitiatingProcessFileName, ReportId
+| order by Timestamp desc

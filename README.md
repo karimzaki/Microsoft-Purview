@@ -1,20 +1,43 @@
 # Microsoft Purview
 
-Private Microsoft security engineering knowledge repository for reusable, sanitized resources.
+Microsoft Purview can mark a file as confidential and can stop it from being shared. Both features have limits. For example, a label can disappear when somebody saves the file in another format. This repository explains how to use labels and data loss rules together, so that one covers the weakness of the other.
 
-## Repository structure
+## Where to start
 
-| Directory | Purpose |
+1. Agree the [four labels](sensitivity-labels/README.md).
+2. Run DLP in [simulation](dlp/README.md) and tune.
+3. Close the [label-loss gap](docs/label-loss-gap.md).
+4. Extend to devices with [Endpoint DLP](endpoint-dlp/README.md).
+
+## Contents
+
+| Area | What is there |
 |---|---|
-| [dlp/](dlp/) | Data loss prevention policy designs and test matrices |
-| [sensitivity-labels/](sensitivity-labels/) | Classification and protection designs |
-| [endpoint-dlp/](endpoint-dlp/) | Endpoint DLP pilot, exceptions and validation |
-| [docs/](docs/) | Rollout plans and operational procedures |
+| [Sensitivity labels](sensitivity-labels/README.md) | Four levels and what each one does |
+| [Block personal devices from secret content](sensitivity-labels/block-byod-on-top-label.md) | Authentication context design |
+| [DLP](dlp/README.md) | Pilot plan, rule logic, simulation script |
+| [Label-loss gap](docs/label-loss-gap.md) | What happens on Save As, and how to catch it |
+| [Endpoint DLP](endpoint-dlp/README.md) | USB, print, share, browser and unscanned files |
+| [Hunting KQL](docs/hunting/README.md) | Three queries for label and data movement |
 
-## Contribution and security standards
+## Before you use it
 
-- Never commit credentials, secrets, personal data, customer names or live tenant identifiers.
-- Use sanitized samples and document prerequisites, permissions, supported versions and expected results.
-- Test changes in a non-production environment; document validation, exceptions and rollback where applicable.
-- Review changes and verify product guidance against [Microsoft Learn](https://learn.microsoft.com/purview/).
-- Treat examples as draft until tested and approved for deployment.
+Replace the values in `<ANGLE_BRACKETS>` with your own and try everything in a test environment first. The queries are checked with Microsoft's KQL parser and the scripts with the PowerShell parser (December 2026), but they have not been run in your tenant.
+
+The cases come from real work. Names, addresses, dates and other details that could identify an organization are removed. I also check designs against the Well-Architected Framework, the Cloud Adoption Framework, Zero Trust and the Microsoft cloud security benchmark; [Security-Architecture](https://github.com/karimzaki/Security-Architecture) explains how.
+
+## My other repositories
+
+| Repository | Subject |
+|---|---|
+| [isoc](https://github.com/karimzaki/isoc) | SOC runbooks, hunting and anonymized cases |
+| [Microsoft-Entra-ID](https://github.com/karimzaki/Microsoft-Entra-ID) | Identity, Conditional Access and privileged roles |
+| [Microsoft-Intune](https://github.com/karimzaki/Microsoft-Intune) | Device hardening, remediations and BYOD |
+| [Active-Directory](https://github.com/karimzaki/Active-Directory) | AD hardening and domain controller modernization |
+| [Microsoft-Sentinel](https://github.com/karimzaki/Microsoft-Sentinel) | Analytics rules, cost and coverage |
+| [Microsoft-Defender-XDR](https://github.com/karimzaki/Microsoft-Defender-XDR) | Exposure, custom detections and XDR operations |
+| [exchangeonline](https://github.com/karimzaki/exchangeonline) | Mail security and migrations |
+| [Security-Automation](https://github.com/karimzaki/Security-Automation) | Safe automation patterns and scripts |
+| [Security-Architecture](https://github.com/karimzaki/Security-Architecture) | Framework model, decisions and field lessons |
+
+Karim Zaki, Microsoft security architect. These are my own views. Corrections are welcome: open an issue.

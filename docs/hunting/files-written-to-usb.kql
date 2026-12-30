@@ -1,0 +1,18 @@
+// files-written-to-usb | XDR | DeviceEvents, DeviceFileEvents
+// Purpose: Lists files written to a removable drive after it was mounted.
+// Note: Shows the baseline before you enforce Endpoint DLP. The drive letter can be reused, so keep the window short.
+// Every time a USB drive was connected, with its drive letter.
+let Mounts = DeviceEvents
+    | where Timestamp > ago(7d) and ActionType == "UsbDriveMounted"
+    | extend Details = parse_json(AdditionalFields)
+    | project DeviceId, MountTime=Timestamp, Drive=tolower(tostring(Details.DriveLetter)), Product=tostring(Details.ProductName), Serial=tostring(Details.SerialNumber)
+    | where isnotempty(Drive);
+DeviceFileEvents
+| where Timestamp > ago(7d) and ActionType in ("FileCreated","FileModified")
+// The first two characters of the path are the drive letter, for example E:
+| extend Drive = tolower(substring(FolderPath, 0, 2))
+| join kind=inner Mounts on DeviceId, Drive
+// Only files written in the four hours after the drive was connected.
+| where Timestamp between (MountTime .. (MountTime + 4h))
+| summarize Files=dcount(FileName), TotalMB=round(sum(FileSize) / 1048576.0, 1), Labels=make_set(SensitivityLabel,10), SampleFiles=make_set(FileName,20), FirstWrite=min(Timestamp), LastWrite=max(Timestamp) by DeviceName, InitiatingProcessAccountUpn, Product, Serial
+| order by Files desc
